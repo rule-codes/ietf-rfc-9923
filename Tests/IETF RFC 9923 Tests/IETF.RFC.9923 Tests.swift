@@ -1,16 +1,13 @@
 import Testing
 
-@testable import RFC_9923
+@testable import IETF_RFC_9923
 
 enum `IETF.RFC.9923 Tests` {}
 
 extension `IETF.RFC.9923 Tests` {
-    @Suite
-    struct `RFC 9923 Tests` {
-        @Suite struct `Test Vectors` {}
-        @Suite struct `Continuation` {}
-        @Suite struct `Constants` {}
-    }
+    @Suite struct `Test Vectors` {}
+    @Suite struct `Continuation` {}
+    @Suite struct `Constants` {}
 }
 
 /// The test strings of RFC 9923 §8.3 (`teststring[]` in `main.c`), as octets.
@@ -27,7 +24,7 @@ let terminated: [[UInt8]] = vectors.map { $0 + [0x00] }
 /// The string whose FNV-0 hash is the offset basis of every size (RFC 9923 §2.2).
 let basisString = Array(#"chongo <Landon Curt Noll> /\../\"#.utf8)
 
-extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Test Vectors` {
+extension `IETF.RFC.9923 Tests`.`Test Vectors` {
     // RFC 9923 §8.3, Test32: FNV32svalues and FNV32bvalues.
     @Test
     func `FNV-1a 32 matches the RFC vectors`() {
@@ -121,7 +118,7 @@ extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Test Vectors` {
     }
 }
 
-extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Continuation` {
+extension `IETF.RFC.9923 Tests`.`Continuation` {
     /// Every split of `bytes` into two pieces gives the one-piece hash, both by continuing
     /// the same value and by starting a new hash from the first piece's value (RFC 9923 §4).
     func check<Value: IETF.RFC.`9923`.Size>(_: Value.Type, _ bytes: [UInt8]) {
@@ -178,7 +175,7 @@ extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Continuation` {
     }
 }
 
-extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Constants` {
+extension `IETF.RFC.9923 Tests`.`Constants` {
     // RFC 9923 §5, Table 1 (as expressions) and Table 2.
     @Test
     func `Constants match the RFC tables`() {

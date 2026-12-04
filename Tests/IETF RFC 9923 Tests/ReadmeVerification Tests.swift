@@ -1,12 +1,12 @@
 import Testing
 
-@testable import RFC_9923
+@testable import IETF_RFC_9923
 
-extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests` {
+extension `IETF.RFC.9923 Tests` {
     @Suite struct `README Verification` {}
 }
 
-extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`README Verification` {
+extension `IETF.RFC.9923 Tests`.`README Verification` {
     @Test
     func `README example`() {
         let tag = IETF.RFC.`9923`.`FNV-1a`<UInt64>.hash("foobar".utf8)

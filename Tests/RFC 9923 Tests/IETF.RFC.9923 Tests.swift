@@ -127,7 +127,7 @@ extension `IETF.RFC.9923 Tests`.`RFC 9923 Tests`.`Continuation` {
     func check<Value: IETF.RFC.`9923`.Size>(_: Value.Type, _ bytes: [UInt8]) {
         let whole1a = IETF.RFC.`9923`.`FNV-1a`<Value>.hash(bytes)
         let whole1 = IETF.RFC.`9923`.`FNV-1`<Value>.hash(bytes)
-        for split in 0...bytes.count {
+        (0...bytes.count).forEach { split in
             let head = bytes[..<split]
             let tail = bytes[split...]
 

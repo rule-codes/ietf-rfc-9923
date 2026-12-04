@@ -7,9 +7,6 @@ extension IETF.RFC.`9923` {
         @usableFromInline
         var state: Value
 
-        /// The hash of the octets so far, or the basis if there were none.
-        public var value: Value { state }
-
         /// A hash that starts from the size's standard offset basis.
         @inlinable
         public init() {
@@ -36,7 +33,7 @@ extension IETF.RFC.`9923`.`FNV-1a` {
 
     /// Continues the hash over `bytes`, in order.
     @inlinable
-    public mutating func update(with bytes: some Sequence<UInt8>) {
+    public mutating func update(with bytes: some Swift.Sequence<UInt8>) {
         for byte in bytes {
             update(with: byte)
         }
@@ -44,9 +41,15 @@ extension IETF.RFC.`9923`.`FNV-1a` {
 
     /// The hash of `bytes` from the standard offset basis.
     @inlinable
-    public static func hash(_ bytes: some Sequence<UInt8>) -> Value {
+    public static func hash(_ bytes: some Swift.Sequence<UInt8>) -> Value {
         var hasher = Self()
         hasher.update(with: bytes)
         return hasher.value
     }
+}
+
+extension IETF.RFC.`9923`.`FNV-1a` {
+
+    /// The hash of the octets so far, or the basis if there were none.
+    public var value: Value { state }
 }

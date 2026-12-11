@@ -1,3 +1,4 @@
+import IETF_RFC_9923_Test_Support
 import Testing
 
 @testable import IETF_RFC_9923
@@ -109,33 +110,8 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
 
 extension `IETF.RFC.9923 Tests`.`Continuation` {
     func check<Value: IETF.RFC.`9923`.Size>(_: Value.Type, _ bytes: [UInt8]) {
-        let whole1a = IETF.RFC.`9923`.`FNV-1a`<Value>.hash(bytes)
-        let whole1 = IETF.RFC.`9923`.`FNV-1`<Value>.hash(bytes)
-        for split in (0...bytes.count) {
-            let head = bytes[..<split]
-            let tail = bytes[split...]
-
-            var running1a = IETF.RFC.`9923`.`FNV-1a`<Value>()
-            running1a.update(with: head)
-            running1a.update(with: tail)
-            #expect(running1a.value == whole1a)
-
-            var restarted1a = IETF.RFC.`9923`.`FNV-1a`<Value>(
-                basis: IETF.RFC.`9923`.`FNV-1a`<Value>.hash(head)
-            )
-            restarted1a.update(with: tail)
-            #expect(restarted1a.value == whole1a)
-
-            var running1 = IETF.RFC.`9923`.`FNV-1`<Value>()
-            running1.update(with: head)
-            running1.update(with: tail)
-            #expect(running1.value == whole1)
-
-            var restarted1 = IETF.RFC.`9923`.`FNV-1`<Value>(
-                basis: IETF.RFC.`9923`.`FNV-1`<Value>.hash(head)
-            )
-            restarted1.update(with: tail)
-            #expect(restarted1.value == whole1)
+        for split in 0...bytes.count {
+            #expect(IETF.RFC.`9923`.Laws.continuation(Value.self, Array(bytes[..<split]), then: Array(bytes[split...])))
         }
     }
 
@@ -157,6 +133,9 @@ extension `IETF.RFC.9923 Tests`.`Continuation` {
 
     @Test
     func `No octets leave the offset basis`() {
+        #expect(IETF.RFC.`9923`.Laws.offset(UInt32.self))
+        #expect(IETF.RFC.`9923`.Laws.offset(UInt64.self))
+        #expect(IETF.RFC.`9923`.Laws.offset(UInt128.self))
         #expect(IETF.RFC.`9923`.`FNV-1a`<UInt64>().value == 0xcbf2_9ce4_8422_2325)
         #expect(IETF.RFC.`9923`.`FNV-1`<UInt64>().value == 0xcbf2_9ce4_8422_2325)
     }

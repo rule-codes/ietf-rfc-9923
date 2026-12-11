@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "IETF RFC 9923", targets: ["IETF RFC 9923"])
+        .library(name: "IETF RFC 9923", targets: ["IETF RFC 9923"]),
+        .library(name: "IETF RFC 9923 Test Support", targets: ["IETF RFC 9923 Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main")
@@ -24,10 +25,18 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc")
             ]
         ),
+        .target(
+            name: "IETF RFC 9923 Test Support",
+            dependencies: [
+                .target(name: "IETF RFC 9923")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "IETF RFC 9923 Tests",
             dependencies: [
-                .target(name: "IETF RFC 9923")
+                .target(name: "IETF RFC 9923"),
+                .target(name: "IETF RFC 9923 Test Support"),
             ]
         ),
     ],

@@ -7,6 +7,7 @@ Class: standard.
 ## Products
 
 - `IETF RFC 9923` (library)
+- `IETF RFC 9923 Test Support` (library)
 
 ## Platforms
 
@@ -25,3 +26,8 @@ Class: standard.
 - `IETF.RFC.9923.FNV-1` (struct)
 - `IETF.RFC.9923.FNV-1a` (struct)
 - `IETF.RFC.9923.Size` (protocol)
+
+## Laws
+
+- `IETF.RFC.`9923`.Laws.continuation(_:_:then:)`
+- `IETF.RFC.`9923`.Laws.offset(_:)`

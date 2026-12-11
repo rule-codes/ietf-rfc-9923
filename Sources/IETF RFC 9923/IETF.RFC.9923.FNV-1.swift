@@ -1,21 +1,13 @@
 extension IETF.RFC.`9923` {
-    /// The FNV-1 hash (RFC 9923 §2): the octet is XORed in after the multiply.
-    ///
-    /// The value is a running hash. Each call to `update(with:)` continues it over more octets,
-    /// so hashing `X` and then `Y` gives the hash of `X | Y` (RFC 9923 §4).
-    public struct `FNV-1`<Value: IETF.RFC.`9923`.Size>: Sendable, Hashable {
+    @frozen public struct `FNV-1`<Value: IETF.RFC.`9923`.Size>: Sendable, Hashable {
         @usableFromInline
         var state: Value
 
-        /// A hash that starts from the size's standard offset basis.
         @inlinable
         public init() {
             self.state = Value.fnv.offsetBasis
         }
 
-        /// A hash that starts from `basis`.
-        ///
-        /// Pass an earlier hash value to continue it (RFC 9923 §4), or zero to get FNV-0.
         @inlinable
         public init(basis: Value) {
             self.state = basis
@@ -24,14 +16,12 @@ extension IETF.RFC.`9923` {
 }
 
 extension IETF.RFC.`9923`.`FNV-1` {
-    /// Continues the hash over one octet.
     @inlinable
     public mutating func update(with byte: UInt8) {
         state &*= Value.fnv.prime
         state ^= Value(byte)
     }
 
-    /// Continues the hash over `bytes`, in order.
     @inlinable
     public mutating func update(with bytes: some Swift.Sequence<UInt8>) {
         for byte in bytes {
@@ -39,7 +29,6 @@ extension IETF.RFC.`9923`.`FNV-1` {
         }
     }
 
-    /// The hash of `bytes` from the standard offset basis.
     @inlinable
     public static func hash(_ bytes: some Swift.Sequence<UInt8>) -> Value {
         var hasher = Self()
@@ -49,7 +38,5 @@ extension IETF.RFC.`9923`.`FNV-1` {
 }
 
 extension IETF.RFC.`9923`.`FNV-1` {
-
-    /// The hash of the octets so far, or the basis if there were none.
     public var value: Value { state }
 }

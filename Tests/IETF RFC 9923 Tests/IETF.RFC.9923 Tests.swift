@@ -10,7 +10,6 @@ extension `IETF.RFC.9923 Tests` {
     @Suite struct `Constants` {}
 }
 
-/// The test strings of RFC 9923 §8.3 (`teststring[]` in `main.c`), as octets.
 let vectors: [[UInt8]] = [
     [],
     Array("a".utf8),
@@ -18,14 +17,11 @@ let vectors: [[UInt8]] = [
     Array("Hello!".utf8) + [0x01, 0xFF, 0xED],
 ]
 
-/// The same strings with the terminating NUL that the block tests of RFC 9923 §8.3 include.
 let terminated: [[UInt8]] = vectors.map { $0 + [0x00] }
 
-/// The string whose FNV-0 hash is the offset basis of every size (RFC 9923 §2.2).
 let basisString = Array(#"chongo <Landon Curt Noll> /\../\"#.utf8)
 
 extension `IETF.RFC.9923 Tests`.`Test Vectors` {
-    // RFC 9923 §8.3, Test32: FNV32svalues and FNV32bvalues.
     @Test
     func `FNV-1a 32 matches the RFC vectors`() {
         let strings: [UInt32] = [0x811c_9dc5, 0xe40c_292c, 0xbf9c_f968, 0xfd9d_3881]
@@ -38,7 +34,6 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
         }
     }
 
-    // RFC 9923 §8.3, Test64: FNV64svalues and FNV64bvalues.
     @Test
     func `FNV-1a 64 matches the RFC vectors`() {
         let strings: [UInt64] = [
@@ -55,7 +50,6 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
         }
     }
 
-    // RFC 9923 §8.3, Test128: FNV128svalues and FNV128bvalues.
     @Test
     func `FNV-1a 128 matches the RFC vectors`() {
         let strings: [UInt128] = [
@@ -78,8 +72,6 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
         }
     }
 
-    // RFC 9923 §2.2: the offset basis is the FNV-0 hash of the basis string.
-    // FNV-0 is FNV-1 started from zero, so this checks FNV-1 against the RFC at every size.
     @Test
     func `FNV-0 of the basis string is the offset basis`() {
         var h32 = IETF.RFC.`9923`.`FNV-1`<UInt32>(basis: 0)
@@ -95,9 +87,6 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
         #expect(h128.value == 0x6C62_272E_07BB_0142_62B8_2175_6295_C58D)
     }
 
-    // RFC 9923 has FNV-1a vectors only. These FNV-1 values are the published reference
-    // values for "", "a" and "foobar", and the RFC string with octets 0x01 0xFF 0xED,
-    // checked against an independent implementation of the §2 pseudocode.
     @Test
     func `FNV-1 matches the reference values`() {
         let v32: [UInt32] = [0x811c_9dc5, 0x050c_5d7e, 0x31f0_b262, 0x7f4e_84d5]
@@ -119,8 +108,6 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
 }
 
 extension `IETF.RFC.9923 Tests`.`Continuation` {
-    /// Every split of `bytes` into two pieces gives the one-piece hash, both by continuing
-    /// the same value and by starting a new hash from the first piece's value (RFC 9923 §4).
     func check<Value: IETF.RFC.`9923`.Size>(_: Value.Type, _ bytes: [UInt8]) {
         let whole1a = IETF.RFC.`9923`.`FNV-1a`<Value>.hash(bytes)
         let whole1 = IETF.RFC.`9923`.`FNV-1`<Value>.hash(bytes)
@@ -176,7 +163,6 @@ extension `IETF.RFC.9923 Tests`.`Continuation` {
 }
 
 extension `IETF.RFC.9923 Tests`.`Constants` {
-    // RFC 9923 §5, Table 1 (as expressions) and Table 2.
     @Test
     func `Constants match the RFC tables`() {
         #expect(UInt32.fnv.prime == (UInt32(1) << 24) + (UInt32(1) << 8) + 0x93)

@@ -74,18 +74,31 @@ extension `IETF.RFC.9923 Tests`.`Test Vectors` {
     }
 
     @Test
-    func `FNV-0 of the basis string is the offset basis`() {
-        var h32 = IETF.RFC.`9923`.`FNV-1`<UInt32>(basis: 0)
-        h32.update(with: basisString)
-        #expect(h32.value == 0x811C_9DC5)
+    func `FNV-0 of the basis string is the offset basis of each size`() {
+        #expect(IETF.RFC.`9923`.Laws.fnv0DerivesOffsetBasis(UInt32.self))
+        #expect(IETF.RFC.`9923`.Laws.fnv0DerivesOffsetBasis(UInt64.self))
+        #expect(IETF.RFC.`9923`.Laws.fnv0DerivesOffsetBasis(UInt128.self))
+    }
 
-        var h64 = IETF.RFC.`9923`.`FNV-1`<UInt64>(basis: 0)
-        h64.update(with: basisString)
-        #expect(h64.value == 0xCBF2_9CE4_8422_2325)
+    @Test(arguments: [UInt8(0x00), 0x01, 0x61, 0x80, 0xFF])
+    func `FNV-1a XORs then multiplies and FNV-1 multiplies then XORs, wrapping`(octet: UInt8) {
+        for basis in [UInt32.max, 0, 0x811C_9DC5] {
+            #expect(IETF.RFC.`9923`.Laws.xorAndMultiply(UInt32.self, from: basis, octet: octet))
+        }
+        for basis in [UInt64.max, 0, 0xCBF2_9CE4_8422_2325] {
+            #expect(IETF.RFC.`9923`.Laws.xorAndMultiply(UInt64.self, from: basis, octet: octet))
+        }
+        for basis in [UInt128.max, 0, UInt128.fnv.offsetBasis] {
+            #expect(IETF.RFC.`9923`.Laws.xorAndMultiply(UInt128.self, from: basis, octet: octet))
+        }
+    }
 
-        var h128 = IETF.RFC.`9923`.`FNV-1`<UInt128>(basis: 0)
-        h128.update(with: basisString)
-        #expect(h128.value == 0x6C62_272E_07BB_0142_62B8_2175_6295_C58D)
+    @Test
+    func `The value is an integer whose little-endian octets are the stored form`() {
+        let value = IETF.RFC.`9923`.`FNV-1a`<UInt32>.hash("a".utf8)
+        let octets = withUnsafeBytes(of: value.littleEndian) { unsafe Array($0) }
+        #expect(value == 0xe40c_292c)
+        #expect(octets == [0x2c, 0x29, 0x0c, 0xe4])
     }
 
     @Test

@@ -30,4 +30,6 @@ Class: standard.
 ## Laws
 
 - `IETF.RFC.`9923`.Laws.continuation(_:_:then:)`
+- `IETF.RFC.`9923`.Laws.fnv0DerivesOffsetBasis(_:)`
 - `IETF.RFC.`9923`.Laws.offset(_:)`
+- `IETF.RFC.`9923`.Laws.xorAndMultiply(_:from:octet:)`

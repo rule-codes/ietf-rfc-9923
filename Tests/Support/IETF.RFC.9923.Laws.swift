@@ -41,4 +41,25 @@ extension IETF.RFC.`9923`.Laws {
         return running1a.value == whole1a && restarted1a.value == whole1a
             && running1.value == whole1 && restarted1.value == whole1
     }
+
+    @inlinable
+    public static func xorAndMultiply<Value: IETF.RFC.`9923`.Size>(
+        _: Value.Type,
+        from basis: Value,
+        octet: UInt8
+    ) -> Bool {
+        var a = IETF.RFC.`9923`.`FNV-1a`<Value>(basis: basis)
+        a.update(with: octet)
+        var one = IETF.RFC.`9923`.`FNV-1`<Value>(basis: basis)
+        one.update(with: octet)
+        return a.value == (basis ^ Value(octet)) &* Value.fnv.prime
+            && one.value == (basis &* Value.fnv.prime) ^ Value(octet)
+    }
+
+    @inlinable
+    public static func fnv0DerivesOffsetBasis<Value: IETF.RFC.`9923`.Size>(_: Value.Type) -> Bool {
+        var zero = IETF.RFC.`9923`.`FNV-1`<Value>(basis: 0)
+        zero.update(with: #"chongo <Landon Curt Noll> /\../\"#.utf8)
+        return zero.value == Value.fnv.offsetBasis
+    }
 }

@@ -8,7 +8,7 @@
 
         @Test
         func `FNV-1 update with a byte`() {
-            Self.record("IETF.RFC.`9923`.`FNV-1`.update(with:)", expected: 0) {
+            Self.record("IETF.RFC.`9923`.`FNV-1`.update(with: UInt8)", expected: 0) {
                 var hasher = IETF.RFC.`9923`.`FNV-1`<UInt64>()
                 hasher.update(with: 0x61 as UInt8)
                 Benchmark.consume(hasher)
@@ -18,7 +18,7 @@
         @Test
         func `FNV-1 update with bytes`() {
             let bytes = Self.bytes
-            Self.record("IETF.RFC.`9923`.`FNV-1`.update(with:)", expected: 0) {
+            Self.record("IETF.RFC.`9923`.`FNV-1`.update(with: some Swift.Sequence<UInt8>)", expected: 0) {
                 var hasher = IETF.RFC.`9923`.`FNV-1`<UInt64>()
                 hasher.update(with: bytes)
                 Benchmark.consume(hasher)
@@ -41,7 +41,7 @@
 
         @Test
         func `FNV-1a update with a byte`() {
-            Self.record("IETF.RFC.`9923`.`FNV-1a`.update(with:)", expected: 0) {
+            Self.record("IETF.RFC.`9923`.`FNV-1a`.update(with: UInt8)", expected: 0) {
                 var hasher = IETF.RFC.`9923`.`FNV-1a`<UInt64>()
                 hasher.update(with: 0x61 as UInt8)
                 Benchmark.consume(hasher)
@@ -51,7 +51,7 @@
         @Test
         func `FNV-1a update with bytes`() {
             let bytes = Self.bytes
-            Self.record("IETF.RFC.`9923`.`FNV-1a`.update(with:)", expected: 0) {
+            Self.record("IETF.RFC.`9923`.`FNV-1a`.update(with: some Swift.Sequence<UInt8>)", expected: 0) {
                 var hasher = IETF.RFC.`9923`.`FNV-1a`<UInt64>()
                 hasher.update(with: bytes)
                 Benchmark.consume(hasher)

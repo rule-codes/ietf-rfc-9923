@@ -1,7 +1,6 @@
 public import IETF_RFC_9923
 
 extension IETF.RFC.`9923` {
-    @frozen
     public enum Laws {}
 }
 
